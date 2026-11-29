@@ -2,8 +2,13 @@
 
 Maxime Ferain's portfolio. Live at **https://maximeferain.vercel.app**.
 
-Vue 3 (Composition API) + TypeScript, built with Vite and prerendered to static HTML with
-[vite-ssg](https://github.com/antfu-collective/vite-ssg). Deployed on Vercel.
+Vue 3 (Composition API) + TypeScript, styled with Tailwind CSS v4, built with Vite and
+prerendered to static HTML with [vite-ssg](https://github.com/antfu-collective/vite-ssg).
+Deployed on Vercel.
+
+**All styling is Tailwind utility classes** in the templates. `src/assets/main.css` only
+imports Tailwind; there are no other stylesheets or `<style>` blocks. Dark mode follows the
+device (`dark:` classes).
 
 ## Commands
 
@@ -27,11 +32,11 @@ src/
 │   ├── site.ts       ← site URL, default title and description
 │   ├── profile.ts    ← name, headline, intro, about, contact links
 │   └── work.ts       ← the work entries (the "shelf")
-├── views/            ← pages: HomeView, WorkView (/work/:slug), NotFoundView
-├── components/       ← WorkCard (one entry on the Home list)
+├── views/            ← pages: HomeView, WorkView (/work/:slug case study), NotFoundView
+├── components/       ← WorkCard (project card on Home), MediaFrame (image or placeholder)
 ├── composables/      ← usePageMeta: <title>, description, canonical, Open Graph tags
 ├── router/           ← route table
-├── assets/main.css   ← design tokens (colours, type, spacing) and base styles
+├── assets/main.css   ← `@import 'tailwindcss'`, nothing else
 ├── __tests__/        ← shared test helper (mountWithApp)
 └── main.ts           ← app entry, created by vite-ssg
 ```
@@ -46,18 +51,25 @@ they test, in `__tests__/` folders.
 
    ```ts
    {
-     slug: 'my-project',            // becomes /work/my-project
+     slug: 'my-project',                 // becomes /work/my-project
      title: 'My project',
      summary: 'One or two sentences for the Home card and link previews.',
      year: 2027,
+     client: 'Company name',             // or 'Personal project'
      role: 'Design and development',
      stack: ['Vue 3', 'TypeScript'],
-     links: [{ label: 'Live site', href: 'https://…' }],
+     cover: { src: '/work/my-project/cover.jpg', alt: 'Describe the image' },
+     highlights: [{ value: '86%', label: 'smaller data table' }],
      sections: [{ heading: 'The problem', body: ['Paragraph one.', 'Paragraph two.'] }],
+     gallery: [{ src: '/work/my-project/screen-1.jpg', alt: 'Describe the image' }],
+     links: [{ label: 'Live site', href: 'https://…' }],
    },
    ```
 
-3. That's it. The Home list, the `/work/my-project` page and its prerendered HTML are all
+   Images go in `public/` (e.g. `public/work/my-project/cover.jpg` → `src: '/work/my-project/cover.jpg'`).
+   Leave out `src` and a grey placeholder of the same shape is shown instead.
+
+3. That's it. The Home grid, the `/work/my-project` page and its prerendered HTML are all
    generated from it. TypeScript flags a missing field, and `content.spec.ts` checks that
    slugs are unique and URL-safe.
 
@@ -95,8 +107,13 @@ gh pr merge --squash --delete-branch
 git switch main && git pull
 ```
 
+## Placeholder content
+
+Everything except **About** and **Contact** is lorem ipsum: the Home headline and intro,
+the site description, and the four work entries in `work.ts` (`project-one` to
+`project-four`). Replace them as the real content gets written.
+
 ## Not decided yet
 
-The visual design (fonts, colours, layout) is intentionally plain for now. Still open:
-visual direction, English only or English + French, a custom domain, a CV download, a
-favicon, and the first showpiece project.
+Visual direction (fonts, colours), English only or English + French, a custom domain, a CV
+download, a favicon, and the real projects.

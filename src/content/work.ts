@@ -2,51 +2,119 @@ import type { WorkEntry } from './types'
 
 /**
  * The work shelf. Order here is the order on the Home page.
- * To add a piece: add one object to this array. The Home list, the
+ * To add a piece: add one object to this array. The Home grid, the
  * /work/<slug> page and the prerendered HTML all pick it up.
+ *
+ * All entries below are lorem ipsum placeholders.
  */
+
+const loremSections = [
+  {
+    heading: 'Overview',
+    body: [
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    ],
+  },
+  {
+    heading: 'The problem',
+    body: [
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.',
+    ],
+  },
+  {
+    heading: 'Process',
+    body: [
+      'Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Donec lobortis risus a elit. Etiam tempor. Ut ullamcorper, ligula eu tempor congue, eros est euismod turpis.',
+      'Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.',
+    ],
+  },
+  {
+    heading: 'Outcome',
+    body: [
+      'Phasellus ultrices nulla quis nibh. Quisque a lectus. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.',
+    ],
+  },
+]
+
+const loremHighlights = [
+  { value: '00%', label: 'Lorem ipsum dolor' },
+  { value: '0×', label: 'Consectetur adipiscing' },
+  { value: '000', label: 'Sed do eiusmod' },
+]
+
+const loremGallery = [
+  { alt: 'Lorem ipsum, image 1' },
+  { alt: 'Lorem ipsum, image 2' },
+  { alt: 'Lorem ipsum, image 3' },
+]
+
 export const work: WorkEntry[] = [
   {
-    slug: 'this-portfolio',
-    title: 'How this site is built',
-    summary:
-      'The portfolio itself: a prerendered Vue 3 and TypeScript site where every page is driven by typed content data.',
+    slug: 'project-one',
+    title: 'Lorem ipsum dolor',
+    summary: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
     year: 2026,
-    role: 'Design and development',
-    stack: ['Vue 3', 'TypeScript', 'Vite', 'vite-ssg', 'Vitest', 'Vercel'],
-    links: [
-      { label: 'Source on GitHub', href: 'https://github.com/mxmfrn/portfolio' },
-      { label: 'Live site', href: 'https://maximeferain.vercel.app' },
-    ],
-    sections: [
-      {
-        heading: 'Why Vue',
-        body: [
-          'Vue 3 with the Composition API is where I have the most depth, from years of production work and a Vue 2 to Vue 3 migration. Building the portfolio in it means every decision here is one I can explain.',
-        ],
-      },
-      {
-        heading: 'Prerendered pages',
-        body: [
-          'Each page is rendered to static HTML at build time with vite-ssg. Link previews, search engines and slow connections get real content immediately, and Vue takes over in the browser after that.',
-        ],
-      },
-      {
-        heading: 'Content as typed data',
-        body: [
-          'Pages never hard-code content. Profile details and work entries live in typed TypeScript files, so adding a project means adding one object, and the compiler catches a missing field before it ships.',
-        ],
-      },
-      {
-        heading: 'Workflow',
-        body: [
-          'Every change goes through a branch and a pull request with its own Vercel preview. Type checking, linting (Oxlint and ESLint), Prettier and Vitest tests keep the code consistent.',
-        ],
-      },
-    ],
+    client: 'Lorem Inc.',
+    role: 'Lorem ipsum',
+    stack: ['Lorem', 'Ipsum', 'Dolor'],
+    cover: { alt: 'Lorem ipsum dolor, cover' },
+    highlights: loremHighlights,
+    sections: loremSections,
+    gallery: loremGallery,
+    links: [{ label: 'Lorem ipsum', href: 'https://example.com' }],
+  },
+  {
+    slug: 'project-two',
+    title: 'Sit amet consectetur',
+    summary: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
+    year: 2025,
+    client: 'Dolor Ltd.',
+    role: 'Lorem ipsum',
+    stack: ['Lorem', 'Ipsum'],
+    cover: { alt: 'Sit amet consectetur, cover' },
+    highlights: loremHighlights,
+    sections: loremSections,
+    gallery: loremGallery,
+    links: [{ label: 'Lorem ipsum', href: 'https://example.com' }],
+  },
+  {
+    slug: 'project-three',
+    title: 'Adipiscing elit',
+    summary: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+    year: 2024,
+    client: 'Amet & Co.',
+    role: 'Lorem ipsum',
+    stack: ['Lorem', 'Ipsum', 'Dolor', 'Sit'],
+    cover: { alt: 'Adipiscing elit, cover' },
+    highlights: loremHighlights,
+    sections: loremSections,
+    gallery: loremGallery,
+    links: [{ label: 'Lorem ipsum', href: 'https://example.com' }],
+  },
+  {
+    slug: 'project-four',
+    title: 'Sed do eiusmod',
+    summary: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.',
+    year: 2023,
+    client: 'Personal project',
+    role: 'Lorem ipsum',
+    stack: ['Lorem', 'Ipsum'],
+    cover: { alt: 'Sed do eiusmod, cover' },
+    highlights: loremHighlights,
+    sections: loremSections,
+    gallery: loremGallery,
+    links: [{ label: 'Lorem ipsum', href: 'https://example.com' }],
   },
 ]
 
 export function findWork(slug: string): WorkEntry | undefined {
   return work.find((entry) => entry.slug === slug)
+}
+
+/** The entry after this one, wrapping around to the first. Used for "Next project". */
+export function nextWork(slug: string): WorkEntry | undefined {
+  const index = work.findIndex((entry) => entry.slug === slug)
+  if (index === -1 || work.length < 2) return undefined
+  return work[(index + 1) % work.length]
 }

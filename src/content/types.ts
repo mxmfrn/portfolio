@@ -1,6 +1,6 @@
 /**
  * Shapes for everything the site renders. Pages never hard-code content:
- * they read it from `profile.ts` and `work.ts`, typed by these interfaces.
+ * they read it from `site.ts`, `profile.ts` and `work.ts`, typed by these interfaces.
  */
 
 export interface Link {
@@ -8,19 +8,29 @@ export interface Link {
   href: string
 }
 
+/** An image. Without `src`, a neutral placeholder of the same shape is shown. */
+export interface Media {
+  src?: string
+  alt: string
+}
+
 export interface Profile {
   name: string
-  /** One-line positioning, used as the main heading on Home. */
-  headline: string
-  /** Short line under the headline. */
-  tagline: string
   location: string
-  /** Intro paragraphs at the top of Home. */
-  intro: string[]
-  /** "About" section paragraphs (career story). */
+  /** Main heading on Home. */
+  headline: string
+  /** Paragraph under the headline. */
+  intro: string
+  /** "About" section paragraphs. */
   about: string[]
   email: string
   links: Link[]
+}
+
+/** A key result shown as a big number on a case study, e.g. { value: '86%', label: 'smaller table' }. */
+export interface Highlight {
+  value: string
+  label: string
 }
 
 export interface WorkSection {
@@ -36,10 +46,16 @@ export interface WorkEntry {
   /** One or two sentences, shown on the Home card and as the page description. */
   summary: string
   year: number
+  /** Company, client or "Personal project". */
+  client: string
   role: string
   stack: string[]
-  links: Link[]
+  /** Cover image: Home card and top of the case study. */
+  cover: Media
+  highlights: Highlight[]
   sections: WorkSection[]
+  gallery: Media[]
+  links: Link[]
 }
 
 export interface Site {

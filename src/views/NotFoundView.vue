@@ -10,15 +10,11 @@ useHead({
 </script>
 
 <template>
-  <section class="not-found">
-    <h1>Page not found</h1>
-    <p class="muted">This page doesn’t exist, or it has moved.</p>
-    <p><RouterLink to="/">Back to the home page</RouterLink></p>
+  <section class="mx-auto max-w-6xl px-4 py-32 sm:px-6">
+    <h1 class="text-4xl font-semibold tracking-tight">Page not found</h1>
+    <p class="mt-4 text-zinc-600 dark:text-zinc-400">This page doesn’t exist, or it has moved.</p>
+    <RouterLink to="/" class="mt-8 inline-block underline underline-offset-4">
+      Back to the home page
+    </RouterLink>
   </section>
 </template>
-
-<style scoped>
-.not-found h1 {
-  font-size: var(--text-xl);
-}
-</style>

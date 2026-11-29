@@ -2,13 +2,10 @@ import type { Profile } from './types'
 
 export const profile: Profile = {
   name: 'Maxime Ferain',
-  headline: 'Front-end developer with a graphic designer’s eye.',
-  tagline: 'I design and build interfaces in Vue and React.',
   location: 'Montréal, QC',
-  intro: [
-    'Bilingual front-end developer with a graphic design degree and more than a decade building websites, landing pages and email campaigns. I ship polished, accessible and fast applications in TypeScript, mostly with Vue.js, and React too.',
-    'I use AI coding tools every day while owning every change I merge: spec first, then review, debug and explain. I’m looking for a small team where design, marketing and engineering ship together.',
-  ],
+  headline: 'Lorem ipsum dolor sit amet, consectetur adipiscing.',
+  intro:
+    'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
   about: [
     'I trained in graphic design in Belgium, with a specialization in web design, and graduated with “Grande Distinction”.',
     'From 2011 to 2015 I ran a UK retailer’s two storefronts and marketplace channels in London as Web Manager. I then built web content and responsive emails for MD Financial Management in Montréal, and launched a Magento store from scratch as a webmaster in Liège.',
