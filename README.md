@@ -1,54 +1,102 @@
-# .
+# Portfolio
 
-This template should help get you started developing with Vue 3 in Vite.
+Maxime Ferain's portfolio. Live at **https://maximeferain.vercel.app**.
 
-## Recommended IDE Setup
+Vue 3 (Composition API) + TypeScript, built with Vite and prerendered to static HTML with
+[vite-ssg](https://github.com/antfu-collective/vite-ssg). Deployed on Vercel.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Commands
 
-## Recommended Browser Setup
+| Command                | What it does                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| `pnpm install`         | Install dependencies                                             |
+| `pnpm dev`             | Dev server with hot reload at http://localhost:5173              |
+| `pnpm test:unit`       | Vitest in watch mode (`pnpm test:unit --run` to run once)        |
+| `pnpm lint`            | Oxlint, then ESLint (both auto-fix what they can)                |
+| `pnpm format`          | Prettier on `src/`                                               |
+| `pnpm type-check`      | `vue-tsc` type check                                             |
+| `pnpm build`           | Type check + prerendered production build into `dist/`          |
+| `pnpm preview`         | Serve `dist/` locally at http://localhost:4173 to check a build  |
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## How the project is organised
 
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-pnpm install
+```
+src/
+├── content/          ← all the words on the site, as typed data
+│   ├── types.ts      ← the shapes (Profile, WorkEntry, Site)
+│   ├── site.ts       ← site URL, default title and description
+│   ├── profile.ts    ← name, headline, intro, about, contact links
+│   └── work.ts       ← the work entries (the "shelf")
+├── views/            ← pages: HomeView, WorkView (/work/:slug), NotFoundView
+├── components/       ← WorkCard (one entry on the Home list)
+├── composables/      ← usePageMeta: <title>, description, canonical, Open Graph tags
+├── router/           ← route table
+├── assets/main.css   ← design tokens (colours, type, spacing) and base styles
+├── __tests__/        ← shared test helper (mountWithApp)
+└── main.ts           ← app entry, created by vite-ssg
 ```
 
-### Compile and Hot-Reload for Development
+Pages never hard-code content: they read it from `src/content/`. Tests live next to what
+they test, in `__tests__/` folders.
+
+## Adding a piece of work
+
+1. Open `src/content/work.ts`.
+2. Add one object to the `work` array (the order of the array is the order on Home):
+
+   ```ts
+   {
+     slug: 'my-project',            // becomes /work/my-project
+     title: 'My project',
+     summary: 'One or two sentences for the Home card and link previews.',
+     year: 2027,
+     role: 'Design and development',
+     stack: ['Vue 3', 'TypeScript'],
+     links: [{ label: 'Live site', href: 'https://…' }],
+     sections: [{ heading: 'The problem', body: ['Paragraph one.', 'Paragraph two.'] }],
+   },
+   ```
+
+3. That's it. The Home list, the `/work/my-project` page and its prerendered HTML are all
+   generated from it. TypeScript flags a missing field, and `content.spec.ts` checks that
+   slugs are unique and URL-safe.
+
+## How prerendering works
+
+`pnpm build` runs `vite-ssg build`, which renders every route to its own HTML file:
+`dist/index.html`, `dist/work/<slug>.html` and `dist/404.html`. Dynamic routes are
+expanded in `vite.config.ts` (`ssgOptions.includedRoutes`) from the entries in `work.ts`.
+
+Because the HTML already contains the content and the meta tags (set per page with
+`usePageMeta`), link previews on LinkedIn, Slack or email and search engines see real
+pages. In the browser, Vue then takes over and navigation happens without reloads.
+
+## Deploying
+
+Vercel is connected to this GitHub repo (personal Vercel account, Hobby plan).
+`vercel.json` pins the install command, build command and output folder, and turns on
+`cleanUrls` so `/work/my-project` serves `work/my-project.html`.
+
+- **Pull request** → Vercel builds a preview and posts its link on the PR (private:
+  requires being logged in to Vercel).
+- **Merge to `main`** → Vercel deploys production at https://maximeferain.vercel.app.
+
+Usual flow:
 
 ```sh
-pnpm dev
+git switch -c feat/something
+# …make changes, then check them…
+pnpm lint && pnpm test:unit --run && pnpm build
+git commit -am "Describe the change"
+git push -u origin feat/something
+gh pr create --fill
+# check the Vercel preview link on the PR, then:
+gh pr merge --squash --delete-branch
+git switch main && git pull
 ```
 
-### Type-Check, Compile and Minify for Production
+## Not decided yet
 
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
+The visual design (fonts, colours, layout) is intentionally plain for now. Still open:
+visual direction, English only or English + French, a custom domain, a CV download, a
+favicon, and the first showpiece project.
